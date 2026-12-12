@@ -33,6 +33,7 @@
         }
 
         #output { min-height: 0; overflow-wrap: anywhere; }
+        #output { overscroll-behavior: contain; }
         .input-line { flex-shrink: 0; }
 
         .input-line {
@@ -41,7 +42,7 @@
             align-items: center;
             padding: 12px 15px;
             background: inherit;
-            border-top: 1px solid #0f0;
+            border-top: 1px solid currentColor;
         }
 
         .prompt {
