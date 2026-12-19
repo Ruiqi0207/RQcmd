@@ -14,6 +14,8 @@
             box-sizing: border-box;
         }
 
+        html { background: #000; }
+
         body {
             background: black;
             color: #0f0;
@@ -70,6 +72,8 @@
 
         #commandInput { min-width: 0; }
 
+        #commandInput::placeholder { color: currentColor; opacity: .45; }
+
         @media (max-width: 640px) {
             #output { padding: 12px; font-size: 13px; }
             .input-line { padding: 10px 12px; }
@@ -78,7 +82,9 @@
 
         .input-line:focus-within {
             border-top-color: #6f6;
+            border-top-color: color-mix(in srgb, currentColor 80%, #fff);
             box-shadow: 0 -1px 12px rgba(0, 255, 0, 0.18);
+            box-shadow: 0 -1px 12px color-mix(in srgb, currentColor 22%, transparent);
         }
 
         ::-webkit-scrollbar { width: 4px; }
@@ -98,7 +104,7 @@
     </div>
     <div class="input-line">
         <span class="prompt">$</span>
-        <input type="text" id="commandInput" placeholder="输入命令" autofocus autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">
+        <input type="text" id="commandInput" placeholder="输入命令" aria-label="输入命令" autofocus autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">
     </div>
 
     <script>
